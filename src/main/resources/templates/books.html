@@ -107,6 +107,17 @@
             <a th:href="@{/books/edit/{id}(id=${book.id})}">
                 Edit
             </a>
+            <!-- Delete the selected book -->
+            <form th:action="@{/books/delete/{id}(id=${book.id})}"
+                  method="post"
+                  style="display: inline;"
+                  onsubmit="return confirm('Are you sure you want to delete this book?');">
+
+                <button type="submit">Delete</button>
+
+            </form>
+
+        </td>
         </td>
     </tr>
     </tbody>

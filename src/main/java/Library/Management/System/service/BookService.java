@@ -88,4 +88,15 @@ public class BookService {
         return bookRepository.save(existingBook);
     }
 
+    // Delete an existing book
+    public void deleteBook(Long id) {
+
+        // Verify that the book exists
+        Book book = getBookById(id);
+
+        // Remove the book from the database
+        bookRepository.delete(book);
+    }
+
+
 }

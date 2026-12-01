@@ -96,4 +96,27 @@ public class BookController {
             return "edit-book";
         }
     }
+
+    // Handle requests to delete a book
+    @PostMapping("/delete/{id}")
+    public String deleteBook(
+            @PathVariable("id") Long id,
+            Model model) {
+
+        try {
+            // Delete the selected book
+            bookService.deleteBook(id);
+
+            return "redirect:/books";
+
+        } catch (IllegalArgumentException e) {
+
+            // Display the error and reload the catalog
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("books", bookService.getAllBooks());
+            model.addAttribute("book", new Book());
+
+            return "books";
+        }
+    }
 }
