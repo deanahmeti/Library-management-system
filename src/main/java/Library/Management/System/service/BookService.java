@@ -50,4 +50,18 @@ public class BookService {
     public List<Book> searchByAuthor(String author) {
         return bookRepository.findByAuthorContainingIgnoreCase(author);
     }
+
+    // Search the catalog by title or author
+    public List<Book> searchBooks(String keyword) {
+
+        // Display all books if the search is empty
+        if (keyword == null || keyword.isBlank()) {
+            return bookRepository.findAll();
+        }
+
+        // Return matching books
+        return bookRepository
+                .findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(
+                        keyword.trim(), keyword.trim());
+    }
 }

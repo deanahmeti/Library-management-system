@@ -16,6 +16,10 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     // Search for books by author, ignoring capitalization
     List<Book> findByAuthorContainingIgnoreCase(String author);
 
+    // Search books by either title or author
+    List<Book> findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(
+            String title, String author);
+
     // Check whether an ISBN already exists
     boolean existsByIsbn(String isbn);
 }

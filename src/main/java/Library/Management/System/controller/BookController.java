@@ -6,6 +6,7 @@ import Library.Management.System.service.BookService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RequestParam;
 
 // Handles web requests related to book management
 @Controller
@@ -21,10 +22,18 @@ public class BookController {
 
     // Display all books and an empty book submission form
     @GetMapping
-    public String listBooks(Model model) {
+    public String listBooks(
+            @RequestParam(name = "keyword" , required = false) String keyword,
+            Model model) {
 
-        model.addAttribute("books", bookService.getAllBooks());
+        //Retrieve matching books or the entire catalog
+        model.addAttribute("books", bookService.searchBooks(keyword));
+
+        // Provide an empty Book object for the submission form
         model.addAttribute("book", new Book());
+
+        //Preserve the search input
+        model.addAttribute("keyword", keyword);
 
         return "books";
     }
