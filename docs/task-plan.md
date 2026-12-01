@@ -53,20 +53,20 @@ completed work, changes in scope, and project progress.
 
 ### Phase 3 - Backend and Business Logic
 
-| ID | Task | Priority | Estimated Time | Status | Completion Evidence |
-| --- | --- | --- | --- | --- | --- |
-| T-12 | Implement BookService and book management operations | High | 1.5 hrs | In Progress | BookService.java and verified CRUD operations |
-| T-13 | Implement inventory and book availability logic | High | 1.5 hrs | Not Started | Inventory service and availability updates |
-| T-14 | Implement member management operations | High | 1.5 hrs | Not Started | Member service and verified CRUD operations |
-| T-15 | Implement borrowing and return operations | High | 2 hrs | Not Started | Loan service and verified transactions |
-| T-16 | Implement due dates, validation, and business rules | High | 1.5 hrs | Not Started | Verified validation and borrowing restrictions |
+| ID | Task | Priority | Estimated Time | Status       | Completion Evidence |
+| --- | --- | --- | --- |--------------| --- |
+| T-12 | Implement BookService and book management operations | High | 1.5 hrs | Completed    | BookService.java and verified CRUD operations |
+| T-13 | Implement inventory and book availability logic | High | 1.5 hrs | Not Started  | Inventory service and availability updates |
+| T-14 | Implement member management operations | High | 1.5 hrs | Not Started  | Member service and verified CRUD operations |
+| T-15 | Implement borrowing and return operations | High | 2 hrs | Not Started  | Loan service and verified transactions |
+| T-16 | Implement due dates, validation, and business rules | High | 1.5 hrs | In progress  | Verified validation and borrowing restrictions |
 
 ### Phase 4 - Controllers and User Interface
 
-| ID | Task | Priority | Estimated Time | Status | Completion Evidence |
-| --- | --- | --- | --- | --- | --- |
+| ID | Task | Priority | Estimated Time | Status    | Completion Evidence |
+| --- | --- | --- | --- |-----------| --- |
 | T-17 | Implement application homepage and navigation | High | 30 min | Completed | HomeController.java and index.html |
-| T-18 | Implement book management interface | High | 1.5 hrs | In Progress | BookController.java and books.html |
+| T-18 | Implement book management interface | High | 1.5 hrs | Completed | BookController.java and books.html |
 | T-19 | Implement inventory and member management interfaces | High | 2 hrs | Not Started | Inventory and member management pages |
 | T-20 | Implement borrowing, return, and loan history interfaces | High | 2 hrs | Not Started | Loan management pages and transaction history |
 | T-21 | Implement CSS styling and dashboard improvements | Medium | 2 hrs | Not Started | Stylesheet and updated user interface |
@@ -94,12 +94,12 @@ completed work, changes in scope, and project progress.
 ## 5. Current Development Progress
 
 | Status | Task Count |
-| --- | --- |
-| Completed | 9 |
-| In Progress | 4 |
-| Not Started | 18 |
-| Deferred | 0 |
-| Total | 31 |
+| --- |------------|
+| Completed | 12         |
+| In Progress | 2          |
+| Not Started | 17         |
+| Deferred | 0          |
+| Total | 31         |
 
 - Total estimated development effort: 32 hours
 - Current development phase: Book Management
