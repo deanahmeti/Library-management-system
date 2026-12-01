@@ -89,6 +89,7 @@
         <th>ISBN</th>
         <th>Genre</th>
         <th>Publication Year</th>
+        <th>Actions</th>
     </tr>
     </thead>
 
@@ -101,6 +102,12 @@
         <td th:text="${book.isbn}"></td>
         <td th:text="${book.genre}"></td>
         <td th:text="${book.publicationYear}"></td>
+        <!-- Link to edit the selected book -->
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${book.id})}">
+                Edit
+            </a>
+        </td>
     </tr>
     </tbody>
 

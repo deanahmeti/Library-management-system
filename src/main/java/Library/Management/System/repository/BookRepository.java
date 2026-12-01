@@ -22,4 +22,9 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     // Check whether an ISBN already exists
     boolean existsByIsbn(String isbn);
+
+    // Check if another book already uses the ISBN
+    boolean existsByIsbnAndIdNot(String isbn, Long id);
+
+
 }

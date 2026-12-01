@@ -64,4 +64,28 @@ public class BookService {
                 .findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCase(
                         keyword.trim(), keyword.trim());
     }
+
+    // Update an existing book
+    public Book updateBook(Long id, Book updatedBook) {
+
+        // Retrieve the existing book
+        Book existingBook = getBookById(id);
+
+        // Prevent duplicate ISBNs belonging to other books
+        if (bookRepository.existsByIsbnAndIdNot(updatedBook.getIsbn(), id)) {
+            throw new IllegalArgumentException(
+                    "A book with this ISBN already exists.");
+        }
+
+        // Update the book information
+        existingBook.setTitle(updatedBook.getTitle());
+        existingBook.setAuthor(updatedBook.getAuthor());
+        existingBook.setIsbn(updatedBook.getIsbn());
+        existingBook.setGenre(updatedBook.getGenre());
+        existingBook.setPublicationYear(updatedBook.getPublicationYear());
+
+        // Save the updated book
+        return bookRepository.save(existingBook);
+    }
+
 }
