@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Inventory')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+    <h1>Inventory</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section>
+        <h2>Add a copy</h2>
+        <p th:if="${#lists.isEmpty(books)}">Add a <a th:href="@{/books}">book</a> before creating its first copy.</p>
+        <form th:unless="${#lists.isEmpty(books)}" th:action="@{/inventory/add}" method="post">
+            <label for="bookId">Book</label>
+            <select id="bookId" name="bookId" required>
+                <option value="">Select a book</option>
+                <option th:each="book : ${books}" th:value="${book.id}"
+                        th:text="|${book.title} · ${book.isbn}|"></option>
+            </select>
+            <button type="submit">Add copy</button>
+        </form>
+    </section>
+    <section>
+        <h2>Physical copies</h2>
+        <p th:if="${#lists.isEmpty(copies)}">No copies have been added.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(copies)}">
+            <table>
+                <thead><tr><th>Copy ID</th><th>Book</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="copy : ${copies}">
+                    <td th:text="${copy.id}"></td>
+                    <td th:text="${copy.book.title}"></td>
+                    <td th:text="${checkedOutIds.contains(copy.id) ? 'Checked out' : 'Available'}"></td>
+                    <td>
+                        <form th:action="@{/inventory/delete/{id}(id=${copy.id})}" method="post"
+                              onsubmit="return confirm('Delete this copy?');">
+                            <button type="submit" th:disabled="${checkedOutIds.contains(copy.id)}">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

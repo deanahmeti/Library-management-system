@@ -1,32 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body class="dashboard-page">
+<main class="dashboard">
+    <header class="dashboard-header">
+        <h1>Library Management System</h1>
+        <nav th:replace="~{fragments :: nav}"></nav>
+    </header>
 
-<head>
-    <!-- Configure character encoding and browser tab title -->
-    <meta charset="UTF-8">
-    <title>Library Management System</title>
-</head>
-
-<body>
-
-<!-- Main application heading -->
-<h1>Library Management System</h1>
-
-<!-- Welcome message and application description -->
-<h2>Welcome to the Library</h2>
-
-<p>Manage books, members, and borrowing transactions.</p>
-
-<!-- Separate the welcome section from library services -->
-<hr>
-
-<!-- Navigation section for library management features -->
-<h2>Library Services</h2>
-
-<!-- Link to the book management page -->
-<a href="/books">Manage Books</a>
-
+    <div class="dashboard-grid">
+        <a class="dashboard-card" th:href="@{/books}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 6c-3-2-6-2.5-9-2v14c3-.5 6 0 9 2 3-2 6-2.5 9-2V4c-3-.5-6 0-9 2v14"/>
+            </svg>
+            <h2>Book Management</h2>
+            <p>Register, search, edit and delete books</p>
+        </a>
+        <a class="dashboard-card" th:href="@{/inventory}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 9l5-5h10l5 5v2H2zM3 15h18M5 19h14"/>
+            </svg>
+            <h2>Inventory</h2>
+            <p>Manage physical copies and availability</p>
+        </a>
+        <a class="dashboard-card" th:href="@{/members}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="8" r="4"/>
+                <path d="M1.5 21a7.5 7.5 0 0 1 15 0M17 5a3 3 0 0 1 0 6m1 3a6 6 0 0 1 4.5 6"/>
+            </svg>
+            <h2>Member Management</h2>
+            <p>Register and manage library members</p>
+        </a>
+        <a class="dashboard-card" th:href="@{/loans}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 7H4l4-4m-4 4 4 4m-4 6h16l-4-4m4 4-4 4"/>
+            </svg>
+            <h2>Borrowing &amp; Returns</h2>
+            <p>Check out books, return books and track due dates</p>
+        </a>
+    </div>
+</main>
 </body>
-
 </html>
-

@@ -3,11 +3,16 @@ package Library.Management.System.controller;
 // Import the model, service, and Spring MVC dependencies
 import Library.Management.System.model.Book;
 import Library.Management.System.service.BookService;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.PathVariable;
+
+//Import server-side validation dependencies
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 
 
 // Handles web requests related to book management
@@ -40,25 +45,33 @@ public class BookController {
         return "books";
     }
 
-    // Process new book submissions from the website
+    // Register a new book with server-side validation
     @PostMapping("/add")
-    public String addBook(@ModelAttribute Book book, Model model) {
+    public String addBook(
+            @Valid @ModelAttribute("book") Book book,
+            BindingResult bindingResult,
+            Model model) {
 
-        try {
-            bookService.addBook(book);
-
-        } catch (IllegalArgumentException e) {
-
-            // Display an error if the ISBN already exists
-            model.addAttribute("error", e.getMessage());
+        // Check for invalid book information
+        if (bindingResult.hasErrors()) {
             model.addAttribute("books", bookService.getAllBooks());
-            model.addAttribute("book", book);
-
             return "books";
         }
 
-        // Redirect to the catalog after saving the book
-        return "redirect:/books";
+        try {
+            // Save the validated book
+            bookService.addBook(book);
+            return "redirect:/books";
+
+        } catch (IllegalArgumentException e) {
+
+            // Display duplicate ISBN or other service errors
+            bindingResult.rejectValue("isbn", "duplicate", e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+            bindingResult.rejectValue("isbn", "duplicate", "A book with this ISBN already exists.");
+        }
+        model.addAttribute("books", bookService.getAllBooks());
+        return "books";
     }
 
     // Display the edit form for an existing book
@@ -66,34 +79,41 @@ public class BookController {
     public String editBook(@PathVariable("id") Long id, Model model) {
 
         // Retrieve the selected book
-        model.addAttribute("book", bookService.getBookById(id));
+        model.addAttribute("book", requireBook(id));
 
         model.addAttribute("bookId", id);
 
         return "edit-book";
     }
 
-    // Process changes to an existing book
     @PostMapping("/update/{id}")
     public String updateBook(
             @PathVariable("id") Long id,
-            @ModelAttribute Book book,
+            @Valid @ModelAttribute("book") Book book,
+            BindingResult bindingResult,
             Model model) {
+        requireBook(id);
+        model.addAttribute("bookId", id);
+        if (bindingResult.hasErrors()) {
+            return "edit-book";
+        }
 
         try {
-            // Save the updated book information
             bookService.updateBook(id, book);
-
             return "redirect:/books";
-
         } catch (IllegalArgumentException e) {
-
-            // Display the error and preserve submitted information
             model.addAttribute("error", e.getMessage());
-            model.addAttribute("book", book);
-            model.addAttribute("bookId", id);
+        } catch (DataIntegrityViolationException e) {
+            bindingResult.rejectValue("isbn", "duplicate", "A book with this ISBN already exists.");
+        }
+        return "edit-book";
+    }
 
-            return "edit-book";
+    private Book requireBook(Long id) {
+        try {
+            return bookService.getBookById(id);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
         }
     }
 

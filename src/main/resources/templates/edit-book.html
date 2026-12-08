@@ -1,52 +1,20 @@
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Book</title>
-</head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Edit book')}"></head>
 <body>
-
-<h1>Edit Book</h1>
-
-<a th:href="@{/books}">Return to Library Catalog</a>
-
-<hr>
-
-<!-- Display validation errors -->
-<p th:if="${error}" th:text="${error}"
-   style="color: red;"></p>
-
-<!-- Form for updating existing book information -->
-<form th:action="@{/books/update/{id}(id=${bookId})}"
-      th:object="${book}"
-      method="post">
-
-    <label>Title:</label>
-    <input type="text" th:field="*{title}" required>
-    <br><br>
-
-    <label>Author:</label>
-    <input type="text" th:field="*{author}" required>
-    <br><br>
-
-    <label>ISBN:</label>
-    <input type="text" th:field="*{isbn}" required>
-    <br><br>
-
-    <label>Genre:</label>
-    <input type="text" th:field="*{genre}">
-    <br><br>
-
-    <label>Publication Year:</label>
-    <input type="number" th:field="*{publicationYear}">
-    <br><br>
-
-    <button type="submit">Save Changes</button>
-
-    <a th:href="@{/books}">Cancel</a>
-
-</form>
-
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+    <h1>Edit book</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section>
+        <form th:action="@{/books/update/{id}(id=${bookId})}" th:object="${book}" method="post">
+            <div th:replace="~{book-fields :: fields}"></div>
+            <div class="form-actions">
+                <button type="submit">Save changes</button>
+                <a th:href="@{/books}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
 </body>
 </html>
