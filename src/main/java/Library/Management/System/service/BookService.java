@@ -3,6 +3,8 @@ package Library.Management.System.service;
 // Import the model and repository
 import Library.Management.System.model.Book;
 import Library.Management.System.repository.BookRepository;
+import Library.Management.System.repository.BookCopyRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -12,9 +14,12 @@ public class BookService {
 
     private final BookRepository bookRepository;
 
+    private final BookCopyRepository copies;
+
     // Constructor-based dependency injection
-    public BookService(BookRepository bookRepository) {
+    public BookService(BookRepository bookRepository, BookCopyRepository copies) {
         this.bookRepository = bookRepository;
+        this.copies = copies;
     }
 
     // Retrieve all books from the database
@@ -65,11 +70,11 @@ public class BookService {
                         keyword.trim(), keyword.trim());
     }
 
-    // Update an existing book
+    @Transactional
     public Book updateBook(Long id, Book updatedBook) {
 
-        // Retrieve the existing book
-        Book existingBook = getBookById(id);
+        Book existingBook = bookRepository.findLockedById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Book not found."));
 
         // Prevent duplicate ISBNs belonging to other books
         if (bookRepository.existsByIsbnAndIdNot(updatedBook.getIsbn(), id)) {
@@ -85,18 +90,16 @@ public class BookService {
         existingBook.setPublicationYear(updatedBook.getPublicationYear());
 
         // Save the updated book
-        return bookRepository.save(existingBook);
+        return bookRepository.saveAndFlush(existingBook);
     }
 
-    // Delete an existing book
+    @Transactional
     public void deleteBook(Long id) {
-
-        // Verify that the book exists
-        Book book = getBookById(id);
-
-        // Remove the book from the database
+        Book book = bookRepository.findLockedById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Book not found."));
+        if (copies.existsByBookId(id)) {
+            throw new IllegalArgumentException("This book cannot be deleted while it has copies.");
+        }
         bookRepository.delete(book);
     }
-
-
 }

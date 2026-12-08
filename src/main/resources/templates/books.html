@@ -1,128 +1,52 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Book Management</title>
-</head>
-
+<head th:replace="~{fragments :: head('Books')}"></head>
 <body>
-
-<!-- Page heading and navigation -->
-<h1>Book Management</h1>
-
-<a href="/">Return to Homepage</a>
-
-<hr>
-
-<!-- Register a new book in the library catalog -->
-<form th:action="@{/books/add}"
-      th:object="${book}"
-      method="post">
-
-<!-- Display errors returned by the controller -->
-<p th:if="${error}"
-   th:text="${error}"
-   style="color: red;">
-</p>
-
-<form th:action="@{/books/add}"
-      th:object="${book}"
-      method="post">
-
-    <label>Title:</label>
-    <input type="text" th:field="*{title}" required>
-    <br><br>
-
-    <label>Author:</label>
-    <input type="text" th:field="*{author}" required>
-    <br><br>
-
-    <label>ISBN:</label>
-    <input type="text" th:field="*{isbn}" required>
-    <br><br>
-
-    <label>Genre:</label>
-    <input type="text" th:field="*{genre}">
-    <br><br>
-
-    <label>Publication Year:</label>
-    <input type="number" th:field="*{publicationYear}">
-    <br><br>
-
-    <button type="submit">Add Book</button>
-
-</form>
-
-<hr>
-
-<!-- Display all books retrieved from the database -->
-<h2>Library Catalog</h2>
-
-<!-- Search the library catalog -->
-<form th:action="@{/books}" method="get">
-
-    <input type="text"
-           name="keyword"
-           th:value="${keyword}"
-           placeholder="Search by title or author">
-
-    <button type="submit">Search</button>
-
-    <a th:href="@{/books}">Clear Search</a>
-
-</form>
-
-<!-- Display a message when no books match -->
-<p th:if="${#lists.isEmpty(books)}">
-    No books found.
-</p>
-
-<table border="1" cellpadding="10">
-
-    <!-- Table column headings -->
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Title</th>
-        <th>Author</th>
-        <th>ISBN</th>
-        <th>Genre</th>
-        <th>Publication Year</th>
-        <th>Actions</th>
-    </tr>
-    </thead>
-
-    <!-- Generate a table row for each saved book -->
-    <tbody>
-    <tr th:each="book : ${books}">
-        <td th:text="${book.id}"></td>
-        <td th:text="${book.title}"></td>
-        <td th:text="${book.author}"></td>
-        <td th:text="${book.isbn}"></td>
-        <td th:text="${book.genre}"></td>
-        <td th:text="${book.publicationYear}"></td>
-        <!-- Link to edit the selected book -->
-        <td>
-            <a th:href="@{/books/edit/{id}(id=${book.id})}">
-                Edit
-            </a>
-            <!-- Delete the selected book -->
-            <form th:action="@{/books/delete/{id}(id=${book.id})}"
-                  method="post"
-                  style="display: inline;"
-                  onsubmit="return confirm('Are you sure you want to delete this book?');">
-
-                <button type="submit">Delete</button>
-
-            </form>
-
-        </td>
-        </td>
-    </tr>
-    </tbody>
-
-</table>
-
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+    <h1>Books</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section>
+        <h2>Add a book</h2>
+        <form th:action="@{/books/add}" th:object="${book}" method="post">
+            <div th:replace="~{book-fields :: fields}"></div>
+            <button class="form-actions" type="submit">Add book</button>
+        </form>
+    </section>
+    <section>
+        <h2>Library catalog</h2>
+        <form th:action="@{/books}" method="get">
+            <label for="keyword">Search by title or author</label>
+            <input id="keyword" type="search" name="keyword" th:value="${keyword}">
+            <button type="submit">Search</button>
+            <a th:href="@{/books}">Clear</a>
+        </form>
+        <p th:if="${#lists.isEmpty(books)}">No books found.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(books)}">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Genre</th><th>Year</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="entry : ${books}">
+                    <td th:text="${entry.id}"></td>
+                    <td th:text="${entry.title}"></td>
+                    <td th:text="${entry.author}"></td>
+                    <td th:text="${entry.isbn}"></td>
+                    <td th:text="${entry.genre}"></td>
+                    <td th:text="${entry.publicationYear}"></td>
+                    <td>
+                        <a th:href="@{/books/edit/{id}(id=${entry.id})}">Edit</a>
+                        <form th:action="@{/books/delete/{id}(id=${entry.id})}" method="post"
+                              onsubmit="return confirm('Delete this book?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
 </body>
 </html>

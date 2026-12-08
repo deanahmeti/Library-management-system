@@ -2,6 +2,12 @@ package Library.Management.System.model;
 
 // Import JPA annotations for database mapping
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.AssertTrue;
+import java.time.Year;
+
 
 
 // Maps the Book class to a database table
@@ -10,23 +16,35 @@ import jakarta.persistence.*;
 public class Book {
 
     // Primary key with an automatically generated ID
+    // Unique identifier for each book
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Required book information
+    // Validate the book title
+    @NotBlank(message = "Title is required.")
+    @Size(max = 255, message = "Title cannot exceed 255 characters.")
     @Column(nullable = false)
     private String title;
 
+    // Validate the author's name
+    @NotBlank(message = "Author is required.")
+    @Size(max = 255, message = "Author cannot exceed 255 characters.")
     @Column(nullable = false)
     private String author;
 
-    // Unique ISBN for each book record
+    // Validate the book's ISBN
+    @NotBlank(message = "ISBN is required.")
+    @Size(max = 20, message = "ISBN cannot exceed 20 characters.")
     @Column(nullable = false, unique = true)
     private String isbn;
 
-    // Additional book information
+    // Validate the optional genre
+    @Size(max = 100, message = "Genre cannot exceed 100 characters.")
     private String genre;
+
+    // Validate the optional publication year
+    @Min(value = 1, message = "Publication year must be positive.")
     private Integer publicationYear;
 
 
@@ -94,5 +112,11 @@ public class Book {
 
     public void setPublicationYear(Integer publicationYear) {
         this.publicationYear = publicationYear;
+    }
+    // Prevent publication years beyond the current year
+    @AssertTrue(message = "Publication year cannot be in the future.")
+    public boolean isPublicationYearValid() {
+        return publicationYear == null
+                || publicationYear <= Year.now().getValue();
     }
 }

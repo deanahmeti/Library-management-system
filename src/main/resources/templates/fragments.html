@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' | Library Management'">Library Management</title>
+    <link rel="stylesheet" th:href="@{/library.css(v='dashboard-header')}">
+</head>
+<body>
+<nav th:fragment="nav" aria-label="Main navigation">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/books}">Books</a>
+    <a th:href="@{/inventory}">Inventory</a>
+    <a th:href="@{/members}">Members</a>
+    <a th:href="@{/loans}">Loans</a>
+</nav>
+<div th:fragment="messages">
+    <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+    <p class="notice" role="status" th:if="${notice}" th:text="${notice}"></p>
+</div>
+</body>
+</html>

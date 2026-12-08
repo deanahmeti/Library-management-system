@@ -4,6 +4,11 @@ package Library.Management.System.repository;
 import Library.Management.System.model.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.Query;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.repository.query.Param;
+import java.util.Optional;
 import java.util.List;
 
 // Provides database operations for book records
@@ -26,5 +31,7 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     // Check if another book already uses the ISBN
     boolean existsByIsbnAndIdNot(String isbn, Long id);
 
-
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select item from Book item where item.id = :id")
+    Optional<Book> findLockedById(@Param("id") Long id);
 }

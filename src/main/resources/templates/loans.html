@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Loans')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main>
+    <h1>Loans</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <section>
+        <h2>Check out a copy</h2>
+        <p th:if="${#lists.isEmpty(availableCopies)}">No copies are available. See <a th:href="@{/inventory}">inventory</a>.</p>
+        <p th:if="${#lists.isEmpty(members)}">Register a <a th:href="@{/members}">member</a> to check out a copy.</p>
+        <form th:if="${!#lists.isEmpty(availableCopies) and !#lists.isEmpty(members)}"
+              th:action="@{/loans/checkout}" method="post">
+            <label for="copyId">Available copy</label>
+            <select id="copyId" name="copyId" required>
+                <option value="">Select a copy</option>
+                <option th:each="copy : ${availableCopies}" th:value="${copy.id}"
+                        th:text="|${copy.book.title} · Copy ${copy.id}|"></option>
+            </select>
+            <label for="memberId">Member</label>
+            <select id="memberId" name="memberId" required>
+                <option value="">Select a member</option>
+                <option th:each="member : ${members}" th:value="${member.id}"
+                        th:text="|${member.name} · ${member.email}|"></option>
+            </select>
+            <div class="form-actions"><button type="submit">Check out for 14 days</button></div>
+        </form>
+    </section>
+    <section>
+        <h2>Loan history</h2>
+        <p th:if="${#lists.isEmpty(loans)}">No loans have been recorded.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(loans)}">
+            <table>
+                <thead>
+                <tr><th>Book and copy</th><th>Member</th><th>Checked out</th><th>Due</th><th>Returned</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="loan : ${loans}">
+                    <td th:text="|${loan.copy.book.title} · Copy ${loan.copy.id}|"></td>
+                    <td th:text="${loan.member.name}"></td>
+                    <td th:text="${loan.checkoutDate}"></td>
+                    <td th:text="${loan.dueDate}"></td>
+                    <td th:text="${loan.returnedDate}"></td>
+                    <td th:text="${loan.returnedDate != null ? 'Returned' : (loan.overdue ? 'Overdue' : 'Checked out')}"></td>
+                    <td>
+                        <form th:if="${loan.returnedDate == null}" th:action="@{/loans/return/{id}(id=${loan.id})}" method="post">
+                            <button type="submit">Return copy</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
